@@ -16,7 +16,7 @@ import { BurntTree, FloorJunk, Garland } from '../decor/Decor';
 import './signup.css';
 
 const PEOPLE_CHIPS = Array.from({ length: PEOPLE_MAX }, (_, i) => i + 1);
-const SONG_PLACEHOLDERS = ['Fairytale of New York — The Pogues', 'Last Christmas — Wham!', 'Feliz Navidad — José Feliciano'];
+const SONG_PLACEHOLDERS = ['Octubres Rotos - Desakato', 'Castells de Sorra - Crim', 'Funkytown - Lipps Inc.'];
 const ADJECTIVE_PLACEHOLDERS = ['ressacós', 'desafinat', 'entranyable'];
 
 const emptySong = (): SongInput => ({ title: '', youtubeUrl: '' });
