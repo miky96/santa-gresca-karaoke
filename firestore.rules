@@ -1,0 +1,79 @@
+rules_version = '2';
+
+// Santa Gresca Karaoke — Security Rules
+// No hi ha backend propi: aquestes regles SÓN la validació del servidor.
+// Mantén-les sincronitzades amb src/domain/registration.ts i src/domain/song.ts.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isStr(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    // Llista d'admins: un document per uid, creat a mà des de la consola.
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Inscripcions: qualsevol pot crear-ne una de vàlida; només l'admin les llegeix o esborra.
+    match /registrations/{regId} {
+      allow create: if validRegistration(request.resource.data);
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }
+
+    function validRegistration(d) {
+      return d.keys().hasOnly(['name', 'email', 'people', 'songs', 'adjectives', 'createdAt'])
+        && d.keys().hasAll(['name', 'email', 'people', 'songs', 'adjectives', 'createdAt'])
+        && isStr(d.name, 2, 100)
+        && isStr(d.email, 3, 200)
+        && d.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && d.people is int
+        && d.people >= 1
+        && d.people <= 6
+        && validSongs(d.songs)
+        && validAdjectives(d.adjectives)
+        && d.createdAt == request.time;
+    }
+
+    // Entre 1 i 3 cançons: { title, youtubeUrl }. El link és opcional ('')
+    // i, si hi és, ha d'estar normalitzat a https://www.youtube.com/watch?v=ID.
+    function validSongs(songs) {
+      return songs is list
+        && songs.size() >= 1
+        && songs.size() <= 3
+        && validSong(songs[0])
+        && (songs.size() < 2 || validSong(songs[1]))
+        && (songs.size() < 3 || validSong(songs[2]));
+    }
+
+    function validSong(s) {
+      return s is map
+        && s.keys().hasOnly(['title', 'youtubeUrl'])
+        && s.keys().hasAll(['title', 'youtubeUrl'])
+        && isStr(s.title, 1, 150)
+        && s.youtubeUrl is string
+        && (s.youtubeUrl == ''
+          || s.youtubeUrl.matches('^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]{11}$'));
+    }
+
+    // Adjectius opcionals: de 0 a 3, cadascun de 2 a 30 caràcters.
+    function validAdjectives(a) {
+      return a is list
+        && a.size() <= 3
+        && (a.size() < 1 || isStr(a[0], 2, 30))
+        && (a.size() < 2 || isStr(a[1], 2, 30))
+        && (a.size() < 3 || isStr(a[2], 2, 30));
+    }
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.firebase/
+.env.local
+.env.*.local
+*.log
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+Claude outputs/
