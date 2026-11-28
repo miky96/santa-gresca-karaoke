@@ -125,8 +125,8 @@ export function SignupPage() {
         </header>
 
         <section className="sg-paper-wrap" aria-labelledby="sg-form-title">
-          <div className="sg-tape sg-tape--red" aria-hidden="true" />
-          <div className="sg-tape sg-tape--white" aria-hidden="true" />
+          <div className="sg-tape sg-tape--left" aria-hidden="true" />
+          <div className="sg-tape sg-tape--right" aria-hidden="true" />
           <div className="sg-paper">
             <div className="sg-stain" aria-hidden="true" />
             {status === 'done' ? (
@@ -166,7 +166,7 @@ export function SignupPage() {
 
                 <div className="sg-field">
                   <label htmlFor="sg-name">
-                    <span className="sg-num">01 /</span> NOM I COGNOMS
+                    <span className="sg-num">01.</span> NOM I COGNOMS
                   </label>
                   <input
                     id="sg-name"
@@ -188,7 +188,7 @@ export function SignupPage() {
 
                 <div className="sg-field">
                   <label htmlFor="sg-email">
-                    <span className="sg-num">02 /</span> MAIL DE CONTACTE
+                    <span className="sg-num">02.</span> MAIL DE CONTACTE
                   </label>
                   <input
                     id="sg-email"
@@ -210,7 +210,7 @@ export function SignupPage() {
 
                 <fieldset className="sg-fieldset" aria-describedby={errors.people ? 'sg-people-err' : undefined}>
                   <legend>
-                    <span className="sg-num">03 /</span> QUANTES PERSONES SOU?
+                    <span className="sg-num">03.</span> QUANTES PERSONES SOU?
                   </legend>
                   <div className="sg-chips">
                     {PEOPLE_CHIPS.map((n) => (
@@ -229,7 +229,7 @@ export function SignupPage() {
 
                 <fieldset className="sg-fieldset" aria-describedby={errors.songs ? 'sg-songs-err' : 'sg-songs-hint'}>
                   <legend>
-                    <span className="sg-num">04 /</span> QUINES CANÇONS CANTAREU?
+                    <span className="sg-num">04.</span> QUINES CANÇONS CANTAREU?
                   </legend>
                   <p id="sg-songs-hint" className="sg-hint">
                     Fins a {MAX_SONGS}, cadascuna amb el seu link de Youtube de la versió que cantareu sense la veu (versió karaoke)
@@ -306,7 +306,7 @@ export function SignupPage() {
 
                 <fieldset className="sg-fieldset" aria-describedby={errors.adjectives ? 'sg-adj-err' : undefined}>
                   <legend>
-                    <span className="sg-num">05 /</span> TRES ADJECTIUS QUE ET DEFINEIXIN
+                    <span className="sg-num">05.</span> TRES ADJECTIUS QUE ET DEFINEIXIN
                   </legend>
                   <div className="sg-adjectives">
                     {adjectives.map((value, i) => (
@@ -382,7 +382,7 @@ export function SignupPage() {
         </div>
       </div>
       <FloorJunk />
-      <footer className="sg-footer">La Santa Gresca Karaoke · L'arbre no ho ha superat.</footer>
+      <footer className="sg-footer">La Santa Gresca Karaoke</footer>
     </div>
   );
 }
