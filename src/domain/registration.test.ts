@@ -26,13 +26,15 @@ describe('validateRegistration', () => {
     });
   });
 
-  it('el link de YouTube és opcional', () => {
+  it('el link de YouTube és obligatori', () => {
     const result = validateRegistration({ ...valid, songs: [{ title: 'Last Christmas', youtubeUrl: '' }] });
-    expect(result.ok).toBe(true);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors.songRows?.[0].youtubeUrl).toBe('Falta el link de YouTube.');
   });
 
   it('accepta fins a 3 cançons però no més', () => {
-    const song = { title: 'X', youtubeUrl: '' };
+    const song = { title: 'X', youtubeUrl: 'https://youtu.be/j9jbdgZidu8' };
     expect(validateRegistration({ ...valid, songs: [song, song, song] }).ok).toBe(true);
     const four = validateRegistration({ ...valid, songs: [song, song, song, song] });
     expect(four.ok).toBe(false);
@@ -49,7 +51,7 @@ describe('validateRegistration', () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(Object.keys(result.errors).sort()).toEqual(['adjectives', 'email', 'name', 'people', 'songs']);
-    expect(result.errors.adjectives).toBe('Cada adjectiu ha de tenir de 2 a 30 lletres.');
+    expect(result.errors.adjectives).toBe('Necessitem 3 adjectius (de 2 a 30 lletres cadascun).');
   });
 
   it('marca la fila amb link però sense nom, i els links que no són de YouTube', () => {
@@ -76,16 +78,11 @@ describe('validateRegistration', () => {
     expect(validateRegistration({ ...valid, people: PEOPLE_MAX }).ok).toBe(true);
   });
 
-  it('els adjectius són opcionals i les caselles buides s\u2019ignoren', () => {
-    const none = validateRegistration({ ...valid, adjectives: ['', ' ', ''] });
-    expect(none.ok && none.value.adjectives).toEqual([]);
-    const some = validateRegistration({ ...valid, adjectives: ['', 'cantaire', ''] });
-    expect(some.ok && some.value.adjectives).toEqual(['cantaire']);
-  });
-
-  it('els adjectius que s\u2019omplen han de tenir de 2 a 30 caràcters, i com a màxim 3', () => {
-    expect(validateRegistration({ ...valid, adjectives: ['ok', 'x', ''] }).ok).toBe(false);
-    expect(validateRegistration({ ...valid, adjectives: ['a'.repeat(31)] }).ok).toBe(false);
+  it('demana exactament 3 adjectius de 2 a 30 caràcters', () => {
+    expect(validateRegistration({ ...valid, adjectives: ['', '', ''] }).ok).toBe(false);
+    expect(validateRegistration({ ...valid, adjectives: ['un', 'dos'] }).ok).toBe(false);
+    expect(validateRegistration({ ...valid, adjectives: ['ok', 'ok', 'x'] }).ok).toBe(false);
+    expect(validateRegistration({ ...valid, adjectives: ['ok', 'ok', 'a'.repeat(31)] }).ok).toBe(false);
     expect(validateRegistration({ ...valid, adjectives: ['un', 'dos', 'tres', 'quatre'] }).ok).toBe(false);
   });
 });

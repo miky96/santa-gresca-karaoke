@@ -1,6 +1,6 @@
 # Santa Gresca Karaoke
 
-Web d'inscripció al karaoke de la ressaca nadalenca (divendres 25/12/26, de 21:00 a 01:00, a la Pl. Barcelona): un formulari públic (nom, mail, persones, de 1 a 3 cançons amb link de YouTube opcional i fins a 3 adjectius opcionals) i una zona admin per veure les respostes.
+Web d'inscripció al karaoke de la ressaca nadalenca (divendres 25/12/26, de 21:00 a 01:00, a la Pl. Barcelona): un formulari públic (nom, mail, persones, de 1 a 3 cançons amb el seu link de YouTube i 3 adjectius, tot obligatori) i una zona admin per veure les respostes.
 
 - **Frontend:** React 19 + TypeScript + Vite
 - **Infra:** Firebase, pla **Spark** (gratuït, sense targeta): Hosting + Firestore + Authentication
@@ -95,10 +95,10 @@ La UI només depèn dels **ports**: per canviar Firebase per un backend propi (C
 | `registrations` | admin           | tothom pot **crear** (validat); admin esborra  |
 | `admins/{uid}`  | el propi usuari | ningú des del client (es crea a la consola)    |
 
-Cada inscripció és `{ name, email, people, songs: [{ title, youtubeUrl }], adjectives: [0..3], createdAt }`.
+Cada inscripció és `{ name, email, people, songs: [{ title, youtubeUrl }], adjectives: [3], createdAt }`.
 
-- De 1 a 3 cançons en text lliure. El link de YouTube és opcional i es desa normalitzat (`https://www.youtube.com/watch?v=ID`), de manera que a l'admin només hi poden arribar links de YouTube de veritat.
-- Adjectius opcionals: de 0 a 3, cadascun de 2 a 30 caràcters.
+- De 1 a 3 cançons en text lliure, cadascuna amb el seu link de YouTube (obligatori). El link es desa normalitzat (`https://www.youtube.com/watch?v=ID`), de manera que a l'admin només hi poden arribar links de YouTube de veritat.
+- Exactament 3 adjectius, de 2 a 30 caràcters cadascun.
 - A l'admin, les cançons repetides s'agrupen pel nom ignorant majúscules i accents.
 
 ### Limitacions conegudes de l'MVP

@@ -15,7 +15,7 @@ const SAMPLE_REGISTRATIONS = [
     people: 3,
     songs: [
       { title: 'Fairytale of New York', youtubeUrl: YT('j9jbdgZidu8') },
-      { title: 'Last Christmas', youtubeUrl: '' },
+      { title: 'Last Christmas', youtubeUrl: YT('exemple0001') },
     ],
     adjectives: ['ressacosa', 'cantaire', 'puntual'],
   },
@@ -23,7 +23,7 @@ const SAMPLE_REGISTRATIONS = [
     name: 'Jordi Casals',
     email: 'jcasals@exemple.cat',
     people: 1,
-    songs: [{ title: 'All I Want for Christmas Is You', youtubeUrl: '' }],
+    songs: [{ title: 'All I Want for Christmas Is You', youtubeUrl: YT('exemple0002') }],
     adjectives: ['desafinat', 'valent', 'insistent'],
   },
   {
@@ -31,9 +31,9 @@ const SAMPLE_REGISTRATIONS = [
     email: 'taller@exemple.cat',
     people: 7,
     songs: [
-      { title: 'fairytale of new york', youtubeUrl: '' },
-      { title: 'Feliz Navidad', youtubeUrl: '' },
-      { title: 'Corren', youtubeUrl: '' },
+      { title: 'fairytale of new york', youtubeUrl: YT('j9jbdgZidu8') },
+      { title: 'Feliz Navidad', youtubeUrl: YT('exemple0003') },
+      { title: 'Corren', youtubeUrl: YT('exemple0004') },
     ],
     adjectives: ['sorollosos', 'cantaires', 'entranyables'],
   },

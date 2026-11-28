@@ -62,7 +62,7 @@ function registration(overrides: Record<string, unknown> = {}) {
     people: 3,
     songs: [
       { title: 'Fairytale of New York', youtubeUrl: 'https://www.youtube.com/watch?v=j9jbdgZidu8' },
-      { title: 'Last Christmas', youtubeUrl: '' },
+      { title: 'Last Christmas', youtubeUrl: 'https://www.youtube.com/watch?v=exemple0001' },
     ],
     adjectives: ['vermell', 'despistat', 'entranyable'],
     createdAt: serverTimestamp(),
@@ -75,13 +75,8 @@ describe('registrations', () => {
     await assertSucceeds(addDoc(collection(anon(), 'registrations'), registration()));
   });
 
-  it('els adjectius són opcionals (de 0 a 3)', async () => {
-    await assertSucceeds(addDoc(collection(anon(), 'registrations'), registration({ adjectives: [] })));
-    await assertSucceeds(addDoc(collection(anon(), 'registrations'), registration({ adjectives: ['cantaire'] })));
-  });
-
-  it('accepta de 1 a 3 cançons, amb o sense link', async () => {
-    const song = { title: 'Feliz Navidad', youtubeUrl: '' };
+  it('accepta de 1 a 3 cançons', async () => {
+    const song = { title: 'Feliz Navidad', youtubeUrl: 'https://www.youtube.com/watch?v=exemple0002' };
     await assertSucceeds(addDoc(collection(anon(), 'registrations'), registration({ songs: [song] })));
     await assertSucceeds(addDoc(collection(anon(), 'registrations'), registration({ songs: [song, song, song] })));
   });
@@ -95,7 +90,8 @@ describe('registrations', () => {
     ['persones com a text', { people: '3' }],
     ['cap cançó', { songs: [] }],
     ['4 cançons', { songs: Array.from({ length: 4 }, () => ({ title: 'X', youtubeUrl: '' })) }],
-    ['cançó sense títol', { songs: [{ title: '', youtubeUrl: '' }] }],
+    ['cançó sense títol', { songs: [{ title: '', youtubeUrl: 'https://www.youtube.com/watch?v=exemple0001' }] }],
+    ['cançó sense link', { songs: [{ title: 'X', youtubeUrl: '' }] }],
     ['cançó com a text', { songs: ['Last Christmas'] }],
     ['cançó amb camps extra', { songs: [{ title: 'X', youtubeUrl: '', extra: 1 }] }],
     ['link que no és de YouTube', { songs: [{ title: 'X', youtubeUrl: 'https://evil.example/watch?v=j9jbdgZidu8' }] }],
@@ -103,7 +99,9 @@ describe('registrations', () => {
     ['link javascript:', { songs: [{ title: 'X', youtubeUrl: 'javascript:alert(1)' }] }],
     ['4 adjectius', { adjectives: ['un', 'dos', 'tres', 'quatre'] }],
     ['adjectius que no són una llista', { adjectives: 'cantaire' }],
-    ['adjectiu massa curt', { adjectives: ['ok', 'x'] }],
+    ['cap adjectiu', { adjectives: [] }],
+    ['2 adjectius', { adjectives: ['un', 'dos'] }],
+    ['adjectiu massa curt', { adjectives: ['ok', 'ok', 'x'] }],
     ['adjectiu massa llarg', { adjectives: ['ok', 'ok', 'a'.repeat(31)] }],
     ['data posada pel client', { createdAt: new Date('2020-01-01') }],
     ['camps extra', { admin: true }],

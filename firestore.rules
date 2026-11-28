@@ -46,8 +46,8 @@ service cloud.firestore {
         && d.createdAt == request.time;
     }
 
-    // Entre 1 i 3 cançons: { title, youtubeUrl }. El link és opcional ('')
-    // i, si hi és, ha d'estar normalitzat a https://www.youtube.com/watch?v=ID.
+    // Entre 1 i 3 cançons: { title, youtubeUrl }. El link és obligatori i ha
+    // d'estar normalitzat a https://www.youtube.com/watch?v=ID.
     function validSongs(songs) {
       return songs is list
         && songs.size() >= 1
@@ -63,17 +63,16 @@ service cloud.firestore {
         && s.keys().hasAll(['title', 'youtubeUrl'])
         && isStr(s.title, 1, 150)
         && s.youtubeUrl is string
-        && (s.youtubeUrl == ''
-          || s.youtubeUrl.matches('^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]{11}$'));
+        && s.youtubeUrl.matches('^https://www\\.youtube\\.com/watch\\?v=[A-Za-z0-9_-]{11}$');
     }
 
-    // Adjectius opcionals: de 0 a 3, cadascun de 2 a 30 caràcters.
+    // Exactament 3 adjectius de 2 a 30 caràcters.
     function validAdjectives(a) {
       return a is list
-        && a.size() <= 3
-        && (a.size() < 1 || isStr(a[0], 2, 30))
-        && (a.size() < 2 || isStr(a[1], 2, 30))
-        && (a.size() < 3 || isStr(a[2], 2, 30));
+        && a.size() == 3
+        && isStr(a[0], 2, 30)
+        && isStr(a[1], 2, 30)
+        && isStr(a[2], 2, 30);
     }
   }
 }

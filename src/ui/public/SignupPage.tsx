@@ -3,7 +3,7 @@ import { useServices } from '../../app/services';
 import { EVENT } from '../../config/event';
 import {
   ADJECTIVE_MAX,
-  ADJECTIVES_MAX_COUNT,
+  ADJECTIVES_COUNT,
   NAME_MAX,
   PEOPLE_MAX,
   validateRegistration,
@@ -20,7 +20,7 @@ const SONG_PLACEHOLDERS = ['Octubres Rotos - Desakato', 'Castells de Sorra - Cri
 const ADJECTIVE_PLACEHOLDERS = ['ressacós', 'desafinat', 'entranyable'];
 
 const emptySong = (): SongInput => ({ title: '', youtubeUrl: '' });
-const emptyAdjectives = () => Array.from({ length: ADJECTIVES_MAX_COUNT }, () => '');
+const emptyAdjectives = () => Array.from({ length: ADJECTIVES_COUNT }, () => '');
 
 type Status = 'ready' | 'sending' | 'done';
 
@@ -44,12 +44,16 @@ export function SignupPage() {
 
   function removeSong(index: number) {
     setSongs((prev) => prev.filter((_, i) => i !== index));
-    setErrors((prev) => ({ ...prev, songRows: prev.songRows?.filter((_, i) => i !== index) }));
+    // Només reajustem errors que ja existeixin (després d'un intent d'enviament).
+    setErrors((prev) => (prev.songRows ? { ...prev, songRows: prev.songRows.filter((_, i) => i !== index) } : prev));
   }
 
   function updateAdjective(index: number, value: string) {
     setAdjectives((prev) => prev.map((a, i) => (i === index ? value : a)));
   }
+
+  // Els errors només s'omplen en clicar "Apunta'ns"; abans no es mostra cap avís.
+  const hasErrors = Object.values(errors).some(Boolean);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -100,15 +104,16 @@ export function SignupPage() {
           />
           <p className="sg-eyebrow">Edició {EVENT.edition}</p>
           <h1 className="sg-title">
-            Santa
+            La Santa
             <br />
             Gresca
           </h1>
           <p className="sg-subtitle">KARAOKE</p>
           {/* TODO: text definitiu */}
           <p className="sg-lead">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore
-            magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            Apuntat al karaoke més bestial de Nadal. El karaoke de sempre però aquest any amb un format diferent. Tornem als orígens, al carrer i les nostres places, amb un únic instrument: la nostra veu.  
+            Sense vergonyes i amb grans shows. Al Nadal, cada ovella fora del corral per cantar, ballar i muntar una gran festa. Això és, La Santa Gresca.
+            Apunteu-vos al formulari i trieu amb quina cançó/ns ens delitareu.
           </p>
           <ul className="sg-info" aria-label="Detalls de l'esdeveniment">
             <li>Quan: {EVENT.dateShort}</li>
@@ -227,7 +232,7 @@ export function SignupPage() {
                     <span className="sg-num">04 /</span> QUINES CANÇONS CANTAREU?
                   </legend>
                   <p id="sg-songs-hint" className="sg-hint">
-                    Fins a {MAX_SONGS}. Si ens passeu el link de YouTube, buscarem la versió bona.
+                    Fins a {MAX_SONGS}, cadascuna amb el seu link de Youtube de la versió que cantareu sense la veu (versió karaoke)
                   </p>
                   <ol className="sg-songs">
                     {songs.map((song, i) => {
@@ -265,7 +270,7 @@ export function SignupPage() {
                             </p>
                           )}
                           <label htmlFor={urlId} className="sg-yt-label">
-                            <YouTubeIcon /> Link de YouTube <span className="sg-optional">(opcional)</span>
+                            <YouTubeIcon /> Link de YouTube
                           </label>
                           <input
                             id={urlId}
@@ -301,8 +306,7 @@ export function SignupPage() {
 
                 <fieldset className="sg-fieldset" aria-describedby={errors.adjectives ? 'sg-adj-err' : undefined}>
                   <legend>
-                    <span className="sg-num">05 /</span> TRES ADJECTIUS QUE ET DEFINEIXIN{' '}
-                    <span className="sg-optional">(opcional)</span>
+                    <span className="sg-num">05 /</span> TRES ADJECTIUS QUE ET DEFINEIXIN
                   </legend>
                   <div className="sg-adjectives">
                     {adjectives.map((value, i) => (
@@ -317,7 +321,7 @@ export function SignupPage() {
                           maxLength={ADJECTIVE_MAX}
                           value={value}
                           onChange={(e) => updateAdjective(i, e.target.value)}
-                          aria-invalid={errors.adjectives && value.trim().length === 1 ? true : undefined}
+                          aria-invalid={errors.adjectives && value.trim().length < 2 ? true : undefined}
                         />
                       </div>
                     ))}
@@ -346,7 +350,7 @@ export function SignupPage() {
                     {status === 'sending' ? 'ENVIANT…' : "APUNTA'NS"}
                   </button>
                 </div>
-                {Object.keys(errors).length > 0 && (
+                {hasErrors && (
                   <p className="sg-error" role="alert">
                     Hi ha alguna cosa per revisar a dalt.
                   </p>
@@ -362,7 +366,7 @@ export function SignupPage() {
               {[true, false, true, true, false, false, true].map((present, i) =>
                 present ? (
                   <div key={i} className="sg-strip">
-                    <span>SANTA GRESCA</span>
+                    <span>LA SANTA GRESCA</span>
                     <span>{EVENT.dateShort}</span>
                   </div>
                 ) : (
@@ -378,7 +382,7 @@ export function SignupPage() {
         </div>
       </div>
       <FloorJunk />
-      <footer className="sg-footer">Santa Gresca Karaoke · Cap ren ha conduït durant aquesta festa. L'arbre no ho ha superat.</footer>
+      <footer className="sg-footer">La Santa Gresca Karaoke · L'arbre no ho ha superat.</footer>
     </div>
   );
 }

@@ -41,7 +41,7 @@ export function AdminLayout() {
       <header className="ad-header">
         <div className="ad-brand">
           <img src="/logo.png" alt="" width={44} height={44} />
-          <span className="ad-brand-name">Santa Gresca</span>
+          <span className="ad-brand-name">La Santa Gresca</span>
           <span className="ad-badge">ADMIN</span>
         </div>
         <div className="ad-user">

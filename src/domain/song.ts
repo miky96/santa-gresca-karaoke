@@ -5,7 +5,7 @@ export const SONG_TITLE_MAX = 150;
 
 export interface SongChoice {
   title: string;
-  /** URL normalitzada (https://www.youtube.com/watch?v=ID) o cadena buida. */
+  /** URL normalitzada (https://www.youtube.com/watch?v=ID). Obligatòria. */
   youtubeUrl: string;
 }
 

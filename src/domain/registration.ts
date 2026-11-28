@@ -6,8 +6,8 @@ export const NAME_MAX = 100;
 export const EMAIL_MAX = 200;
 export const PEOPLE_MIN = 1;
 export const PEOPLE_MAX = 6;
-/** Adjectius opcionals: de 0 a 3. */
-export const ADJECTIVES_MAX_COUNT = 3;
+/** Adjectius obligatoris: exactament 3. */
+export const ADJECTIVES_COUNT = 3;
 export const ADJECTIVE_MIN = 2;
 export const ADJECTIVE_MAX = 30;
 export const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -79,12 +79,15 @@ function validateSongs(rows: readonly SongInput[], errors: RegistrationErrors): 
     }
 
     let youtubeUrl = '';
-    if (rawUrl) {
+    if (!rawUrl) {
+      rowErrors[i].youtubeUrl = 'Falta el link de YouTube.';
+      hasRowErrors = true;
+    } else {
       const normalized = normalizeYouTubeUrl(rawUrl);
       if (normalized) {
         youtubeUrl = normalized;
       } else {
-        rowErrors[i].youtubeUrl = 'Això no és un link de YouTube. Pots deixar-ho buit.';
+        rowErrors[i].youtubeUrl = 'Això no és un link de YouTube.';
         hasRowErrors = true;
       }
     }
@@ -119,12 +122,12 @@ export function validateRegistration(input: RegistrationInput): ValidationResult
 
   const songs = validateSongs(input.songs, errors);
 
-  // Opcionals: les caselles buides s'ignoren; les omplertes han de ser raonables.
-  const adjectives = input.adjectives.map(clean).filter(Boolean);
-  if (adjectives.length > ADJECTIVES_MAX_COUNT) {
-    errors.adjectives = `Com a màxim ${ADJECTIVES_MAX_COUNT} adjectius.`;
-  } else if (adjectives.some((a) => a.length < ADJECTIVE_MIN || a.length > ADJECTIVE_MAX)) {
-    errors.adjectives = `Cada adjectiu ha de tenir de ${ADJECTIVE_MIN} a ${ADJECTIVE_MAX} lletres.`;
+  const adjectives = input.adjectives.map(clean);
+  if (
+    adjectives.length !== ADJECTIVES_COUNT ||
+    adjectives.some((a) => a.length < ADJECTIVE_MIN || a.length > ADJECTIVE_MAX)
+  ) {
+    errors.adjectives = `Necessitem ${ADJECTIVES_COUNT} adjectius (de ${ADJECTIVE_MIN} a ${ADJECTIVE_MAX} lletres cadascun).`;
   }
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };
