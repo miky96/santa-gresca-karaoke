@@ -30,18 +30,18 @@ export function LoginPage() {
   }
 
   return (
-    <div className="ad-page ad-center">
-      <div className="ad-login">
-        <img className="ad-login-logo" src="/logo.png" alt="Logo de Santa Gresca Karaoke" width={120} height={120} />
-        <div className="ad-login-head">
-          <h1 className="ad-login-title">El despatx de coses serioses</h1>
-          <p className="ad-muted">Aqui només poden entrar persones autoritzades.</p>
+    <div className="sga-page sga-center">
+      <div className="sga-login">
+        <img className="sga-login-logo" src="/logo.png" alt="Logo de Santa Gresca Karaoke" width={120} height={120} />
+        <div className="sga-login-head">
+          <h1 className="sga-login-title">El despatx de coses serioses</h1>
+          <p className="sga-muted">Aqui només poden entrar persones autoritzades.</p>
         </div>
-        <form className="ad-card ad-login-form" onSubmit={onSubmit}>
-          <div className="ad-field">
-            <label htmlFor="ad-email">Mail</label>
+        <form className="sga-card sga-login-form" onSubmit={onSubmit}>
+          <div className="sga-field">
+            <label htmlFor="sga-email">Mail</label>
             <input
-              id="ad-email"
+              id="sga-email"
               type="email"
               autoComplete="username"
               required
@@ -49,10 +49,10 @@ export function LoginPage() {
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
-          <div className="ad-field">
-            <label htmlFor="ad-pass">Contrasenya</label>
+          <div className="sga-field">
+            <label htmlFor="sga-pass">Contrasenya</label>
             <input
-              id="ad-pass"
+              id="sga-pass"
               type="password"
               autoComplete="current-password"
               required
@@ -61,16 +61,16 @@ export function LoginPage() {
             />
           </div>
           {error && (
-            <p className="ad-alert" role="alert">
+            <p className="sga-alert" role="alert">
               {error}
             </p>
           )}
           {session && !session.isAdmin && (
-            <p className="ad-alert" role="alert">
+            <p className="sga-alert" role="alert">
               Aquest compte no té permís d'admin.
             </p>
           )}
-          <button type="submit" className="ad-btn ad-btn--red ad-btn--big" disabled={busy}>
+          <button type="submit" className="sga-btn sga-btn--red sga-btn--big" disabled={busy}>
             {busy ? 'Entrant…' : 'Entrar'}
           </button>
         </form>

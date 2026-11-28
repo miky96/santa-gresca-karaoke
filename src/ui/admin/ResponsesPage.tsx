@@ -54,13 +54,13 @@ export function ResponsesPage() {
   }
 
   return (
-    <div className="ad-stack">
-      <div className="ad-titlebar">
+    <div className="sga-stack">
+      <div className="sga-titlebar">
         <div>
-          <h1 className="ad-h1">Respostes</h1>
-          <p className="ad-muted">Qui ve, quants són i què cantaran.</p>
+          <h1 className="sga-h1">Respostes</h1>
+          <p className="sga-muted">Qui ve, quants són i què cantaran.</p>
         </div>
-        <button type="button" className="ad-btn ad-btn--light" onClick={exportCsv} disabled={!filtered.length}>
+        <button type="button" className="sga-btn sga-btn--light" onClick={exportCsv} disabled={!filtered.length}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
             <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
           </svg>
@@ -69,33 +69,33 @@ export function ResponsesPage() {
       </div>
 
       {error && (
-        <p className="ad-alert" role="alert">
+        <p className="sga-alert" role="alert">
           {error}
         </p>
       )}
 
-      <div className="ad-stats">
-        <div className="ad-stat">
-          <span className="ad-label">Inscripcions</span>
-          <span className="ad-stat-value">{items ? summary.totalRegistrations : '–'}</span>
+      <div className="sga-stats">
+        <div className="sga-stat">
+          <span className="sga-label">Inscripcions</span>
+          <span className="sga-stat-value">{items ? summary.totalRegistrations : '–'}</span>
         </div>
-        <div className="ad-stat">
-          <span className="ad-label">Persones totals</span>
-          <span className="ad-stat-value ad-yellow">{items ? summary.totalPeople : '–'}</span>
+        <div className="sga-stat">
+          <span className="sga-label">Persones totals</span>
+          <span className="sga-stat-value sga-yellow">{items ? summary.totalPeople : '–'}</span>
         </div>
-        <div className="ad-stat">
-          <span className="ad-label">Cançons proposades</span>
-          <span className="ad-stat-value">{items ? summary.totalSongs : '–'}</span>
+        <div className="sga-stat">
+          <span className="sga-label">Cançons proposades</span>
+          <span className="sga-stat-value">{items ? summary.totalSongs : '–'}</span>
         </div>
       </div>
 
-      <div className="ad-columns">
-        <section className="ad-col-main ad-stack ad-stack--tight" aria-label="Llista d'inscripcions">
-          <div className="ad-filters">
-            <div className="ad-field ad-grow2">
-              <label htmlFor="ad-q">Cerca</label>
+      <div className="sga-columns">
+        <section className="sga-col-main sga-stack sga-stack--tight" aria-label="Llista d'inscripcions">
+          <div className="sga-filters">
+            <div className="sga-field sga-grow2">
+              <label htmlFor="sga-q">Cerca</label>
               <input
-                id="ad-q"
+                id="sga-q"
                 type="search"
                 placeholder="Nom, mail, cançó o adjectiu…"
                 value={q}
@@ -104,19 +104,19 @@ export function ResponsesPage() {
             </div>
           </div>
 
-          <div className="ad-table-wrap">
-            <table className="ad-table">
+          <div className="sga-table-wrap">
+            <table className="sga-table">
               <thead>
                 <tr>
                   <th scope="col">Nom</th>
-                  <th scope="col" className="ad-num">
+                  <th scope="col" className="sga-num">
                     Pers.
                   </th>
                   <th scope="col">Cançons</th>
                   <th scope="col">Adjectius</th>
                   <th scope="col">Rebuda</th>
                   <th scope="col">
-                    <span className="ad-sr">Accions</span>
+                    <span className="sga-sr">Accions</span>
                   </th>
                 </tr>
               </thead>
@@ -124,21 +124,21 @@ export function ResponsesPage() {
                 {filtered.map((r) => (
                   <tr key={r.id}>
                     <td>
-                      <span className="ad-strong">{r.name}</span>
+                      <span className="sga-strong">{r.name}</span>
                       <br />
-                      <a className="ad-small" href={`mailto:${r.email}`}>
+                      <a className="sga-small" href={`mailto:${r.email}`}>
                         {r.email}
                       </a>
                     </td>
-                    <td className="ad-num ad-strong">{r.people}</td>
+                    <td className="sga-num sga-strong">{r.people}</td>
                     <td>
-                      <ol className="ad-song-list">
+                      <ol className="sga-song-list">
                         {r.songs.map((s, i) => (
                           <li key={i}>
                             <span>{s.title}</span>
                             {s.youtubeUrl && (
                               <a
-                                className="ad-yt"
+                                className="sga-yt"
                                 href={s.youtubeUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -152,19 +152,19 @@ export function ResponsesPage() {
                       </ol>
                     </td>
                     <td>
-                      <div className="ad-tags">
+                      <div className="sga-tags">
                         {r.adjectives.map((a, i) => (
-                          <span key={i} className="ad-tag">
+                          <span key={i} className="sga-tag">
                             {a}
                           </span>
                         ))}
                       </div>
                     </td>
-                    <td className="ad-muted ad-nowrap">{r.createdAt ? formatDateTime(r.createdAt) : '—'}</td>
+                    <td className="sga-muted sga-nowrap">{r.createdAt ? formatDateTime(r.createdAt) : '—'}</td>
                     <td>
                       <button
                         type="button"
-                        className="ad-icon-btn"
+                        className="sga-icon-btn"
                         aria-label={`Esborra la inscripció de ${r.name}`}
                         onClick={() => remove(r)}
                       >
@@ -175,12 +175,12 @@ export function ResponsesPage() {
                 ))}
               </tbody>
             </table>
-            {items === null && !error && <p className="ad-empty">Carregant…</p>}
-            {items !== null && filtered.length === 0 && <p className="ad-empty">Cap resposta. Els elfs encara dormen.</p>}
+            {items === null && !error && <p className="sga-empty">Carregant…</p>}
+            {items !== null && filtered.length === 0 && <p className="sga-empty">Cap resposta.</p>}
           </div>
         </section>
 
-        <aside className="ad-col-side ad-stack">
+        <aside className="sga-col-side sga-stack">
           <Ranking
             title="Cançons més repetides"
             items={summary.songs}
@@ -199,21 +199,21 @@ function Ranking({ title, items, empty, hint }: { title: string; items: TallyIte
   const max = top[0]?.count ?? 1;
   const id = `rank-${songKey(title).replace(/ /g, '-')}`;
   return (
-    <section className="ad-box ad-stack ad-stack--tight" aria-labelledby={id}>
-      <h2 id={id} className="ad-label">
+    <section className="sga-box sga-stack sga-stack--tight" aria-labelledby={id}>
+      <h2 id={id} className="sga-label">
         {title}
       </h2>
-      {hint && top.length > 0 && <p className="ad-muted ad-small">{hint}</p>}
-      {top.length === 0 && <p className="ad-muted">{empty}</p>}
+      {hint && top.length > 0 && <p className="sga-muted sga-small">{hint}</p>}
+      {top.length === 0 && <p className="sga-muted">{empty}</p>}
       {top.map((item, i) => (
-        <div key={item.key} className="ad-bar-row">
-          <div className="ad-bar-label">
+        <div key={item.key} className="sga-bar-row">
+          <div className="sga-bar-label">
             <span>{item.label}</span>
             <b>{item.count}</b>
           </div>
-          <div className="ad-bar">
+          <div className="sga-bar">
             <div
-              className={i === 0 && item.count > 1 ? 'ad-bar-fill ad-bar-fill--top' : 'ad-bar-fill'}
+              className={i === 0 && item.count > 1 ? 'sga-bar-fill sga-bar-fill--top' : 'sga-bar-fill'}
               style={{ width: `${Math.round((item.count / max) * 100)}%` }}
             />
           </div>

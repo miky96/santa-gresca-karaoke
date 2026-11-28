@@ -10,7 +10,7 @@ export function AdminLayout() {
 
   if (session === undefined) {
     return (
-      <div className="ad-page ad-center">
+      <div className="sga-page sga-center">
         <p role="status">Buscant les claus del despatx…</p>
       </div>
     );
@@ -24,11 +24,11 @@ export function AdminLayout() {
 
   if (!session.isAdmin) {
     return (
-      <div className="ad-page ad-center">
-        <div className="ad-card">
-          <h1 className="ad-h2">Aquest compte no és admin</h1>
-          <p className="ad-muted">{session.email} no té permís per veure el despatx.</p>
-          <button type="button" className="ad-btn ad-btn--red" onClick={logout}>
+      <div className="sga-page sga-center">
+        <div className="sga-card">
+          <h1 className="sga-h2">Aquest compte no és admin</h1>
+          <p className="sga-muted">{session.email} no té permís per veure el despatx.</p>
+          <button type="button" className="sga-btn sga-btn--red" onClick={logout}>
             Sortir
           </button>
         </div>
@@ -37,21 +37,21 @@ export function AdminLayout() {
   }
 
   return (
-    <div className="ad-page">
-      <header className="ad-header">
-        <div className="ad-brand">
+    <div className="sga-page">
+      <header className="sga-header">
+        <div className="sga-brand">
           <img src="/logo.png" alt="" width={44} height={44} />
-          <span className="ad-brand-name">La Santa Gresca</span>
-          <span className="ad-badge">ADMIN</span>
+          <span className="sga-brand-name">La Santa Gresca</span>
+          <span className="sga-badge">ADMIN</span>
         </div>
-        <div className="ad-user">
+        <div className="sga-user">
           <span>{session.email}</span>
-          <button type="button" className="ad-link" onClick={logout}>
+          <button type="button" className="sga-link" onClick={logout}>
             Sortir
           </button>
         </div>
       </header>
-      <main className="ad-main">
+      <main className="sga-main">
         <Outlet />
       </main>
     </div>
